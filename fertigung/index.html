@@ -46,7 +46,7 @@ select{max-width:100%}
   </section>
   <section class="panel wide" id="flatP">
     <h2>Abwicklung <small>Zuschnitt vor dem Biegen</small></h2>
-    <canvas id="flat"></canvas>
+    <canvas id="flat" role="img" data-ch aria-label="Abwicklung: Zuschnitt vor dem Biegen"></canvas>
     <p class="note">Gestrichelt: Biegebereich, Strichpunkt: Biegelinie, grau: hier keine Löcher oder Schlitze (verziehen sich beim Biegen).</p>
   </section>
   <section class="panel wide" id="altP" hidden>
@@ -282,7 +282,7 @@ function stats() {
       { l: 'Zuschnitt', v: G.neg.some(Boolean) ? '–' : fmt(u.L) + ' mm', w: G.neg.some(Boolean), n: `× ${fmt(S.B, 0)} mm Breite`, t: 'Länge des flachen Blechs vor dem Biegen (Abwicklung)' },
       { l: 'Innenradius', v: fmt(S.r) + ' mm', n: met ? `mind. ${fmt(G.rmin)} mm` : '–', w: met && S.r < G.rmin * (1 - 1e-9), t: 'Radius an der Innenseite der Biegung; zu eng → außen Risse' },
       { l: 'Kürzester Schenkel', v: fmt(G.legMin) + ' mm', n: `mind. ${fmt(G.fmin)} mm`, w: G.short.some(Boolean), t: 'Das Blech muss beim Abkanten auf beiden Kanten der Matrize aufliegen' },
-      { l: 'Überbiegen', v: met ? '≈ ' + fmt(G.sb) + ' °' : '–', n: 'Rückfederung', t: 'Das Blech federt nach dem Biegen auf; so viel weiter biegen' }
+      { l: 'Überbiegen', v: met ? '≈ ' + fmt(G.sb) + '°' : '–', n: 'Rückfederung', t: 'Das Blech federt nach dem Biegen auf; so viel weiter biegen' }
     ], [
       { l: 'K-Faktor (CAD)', v: fmt(u.K, 2), n: 'Lage der neutralen Faser / Dicke', t: 'Diesen Wert im CAD-Blechmodul eintragen' },
       { l: 'Korrekturfaktor k', v: fmt(u.k, 2), n: 'DIN 6935' },

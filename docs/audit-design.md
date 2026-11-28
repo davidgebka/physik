@@ -1,5 +1,7 @@
 # Design-Audit (28.11.2026)
 
+**Stand: alle Befunde am selben Tag umgesetzt** (siehe „Umsetzung“ am Ende). Nachmessung: 0 Kanten neben dem Raster bei 1440 und 390 px, kein Text unter 12 px, kein Kontrast unter 4,5:1, keine Konsolenfehler, alle Tests grün.
+
 Geprüft: Startseite und alle acht Module gegen `docs/styleguide.md`, auf Desktop (1440 px) und Telefon (390 px, Touch). Verfahren: ganzseitige Screenshots, dazu ein Playwright-Skript, das je Seite misst: Lage der Oberkanten auf dem 24-px-Raster, Schriftgrößen < 12 px, Textkontrast < 4,5:1, waagerechter Überlauf, Konsolenfehler, Canvas ohne `role`. Kontraste sind nachgerechnet (WCAG-Formel).
 
 **Gesamturteil:** Das System trägt. Tokens, Farbe = Physik, Segment/Schalter/leise Aktion, Urteil → Kennwerte → Details sind in allen Modulen sauber umgesetzt. Keine Konsolenfehler, kein waagerechter Überlauf, keine Fremdfarben in Modulen, keine Radien oder Schatten. Auf dem Desktop liegen alle geprüften Kanten auf dem Raster. Die Schwächen liegen an drei Stellen:
@@ -45,3 +47,22 @@ Zuständig: **S** Style-Chat (`style.css`, Styleguide) · **Z** zentraler Chat (
 3. **Modul-Chats** nach dem Style-PR: Formulare auf `.field` (Statik, Ergonomie, Fertigung, Elektronik), Elektronik-Palette und -Panelreihenfolge, Material-Beschriftung, Kleinkram Nr. 13–15.
 
 Erfolgskriterium für eine Wiederholung: Das Messskript meldet 0 Kanten neben dem Raster auch bei 390 px, keinen Text < 12 px und keinen Kontrast < 4,5:1.
+
+## Umsetzung (28.11.2026)
+| # | Lösung |
+|---|---|
+| 1 | Telefon-Kopfzeile 144 px (Abstand Wortmarke–Navigation 24 px) |
+| 2, 4 | `--warn` `#c62828`, `--warn-a` angepasst: 5,6:1 auf Weiß, 4,6:1 auf `--warn-a`, 4,9:1 auf `--fill` |
+| 3 | `sub,sup{font-size:12px;line-height:0}`, `small{font-size:12px}` (auch `<small>` in „Alle Werte“ hatte 11,7 px) |
+| 5 | `main` ohne Innenabstand oben: Panel-Oberlinie liegt auf der Kopfzeilenlinie |
+| 6 | `.fl` in style.css (Beschriftungsspalte + Feld 96 px, `chk`, `chk.sub`, `off`); Statik und Ergonomie umgestellt, ihre lokalen Regeln entfernt. Fertigung und Elektronik behalten `.pair` in Werkzeugzeilen (dort passend) |
+| 7 | Korrektur des Befunds: Die Palette ist eine Werkzeugwahl, Segment ist richtig. Gelöst ist die Höhe: auf dem Telefon Auswahlliste „+ Bauteil …“ |
+| 8 | Container-Abfragen: Bei mehr Kennwerten als Spalten füllt der letzte die Reihe |
+| 9 | `dpText` (Rand in `--bg`) und 4 px Mindestabstand zwischen Namen |
+| 10 | Elektronik: Eingaben unter die Kennwerte |
+| 11 | `chart()` setzt `role="img"`, `aria-label`, `data-ch`; `dpVerdict` überschreibt nur Zeichenflächen ohne `data-ch`; Statik `sc`, Fertigung `flat` mit festem `aria-label` |
+| 12 | Rest der Abrundung geht in die Kartenabstände, soweit ganze Einheiten (1440 px: rechte Kante bündig bei 1416) |
+| 13 | `dpText` in Elektronik, Ergonomie, Mechanik; LED-Beschriftung rechts neben den Leuchtpfeilen |
+| 14 | `dpStat`: ° bleibt am Wert, nicht verkleinert; Fertigung ohne Leerzeichen |
+| 15 | „Foto …“ unter den Editor zu den Fotoreglern (Telefon weiter im „⋯“-Menü) |
+| 16, 17 | Styleguide: Polar-Ausnahme, 12 px statt 11 px, Galerie-Größen, kein „▦“, Offene Punkte, neue Regeln; style.css-Kommentar; konzept.md Roadmap 5 und Shared-Globale |

@@ -6,6 +6,7 @@
 <title>Designphysik · Gefäß</title>
 <link rel="stylesheet" href="../shared/style.css">
 <style>
+#photoRow:not(:has(>:not([hidden]))){display:none} /* Telefon: „Foto …“ steckt im „⋯“-Menü, leere Zeile ausblenden */
 #ed{aspect-ratio:1/1.05;--ar:calc(1/1.05);cursor:crosshair}#tv{aspect-ratio:1/1;--ar:1}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -25,8 +26,6 @@
       <button id="undo" class="q ico" data-i="undo" title="Rückgängig (Strg+Z)">Rückgängig</button>
       <button id="ptDel" class="q ico" data-i="close" title="Ausgewählten Punkt löschen (Entf oder Doppeltipp)" disabled>Punkt löschen</button>
       <button id="fitB" class="q" data-i="fit">Einpassen</button>
-      <button id="photoB" class="q" data-i="photo" title="Foto als Vorlage zum Nachzeichnen laden (bleibt auf dem Gerät)">Foto …</button>
-      <input type="file" id="photoF" accept="image/*" hidden>
     </div>
     <div class="row" id="partRow">
       <span class="note">Bearbeiten</span>
@@ -39,6 +38,12 @@
       <span class="seg"><button id="t_A">hinten</button><button id="t_B" class="on">vorne (Ausgießseite)</button></span>
     </div>
     <canvas id="ed" role="img"></canvas>
+    <div class="row" id="photoRow"> <!-- Foto …: Desktop hier beim Foto-Werkzeug, Telefon im „⋯“-Menü (dpMenu) -->
+      <button id="photoB" class="q" data-i="photo" title="Foto als Vorlage zum Nachzeichnen laden (bleibt auf dem Gerät)">Foto …</button>
+      <input type="file" id="photoF" accept="image/*" hidden>
+      <label class="chk" id="phShowL" hidden><input type="checkbox" id="phShow" checked> Foto zeigen</label>
+      <button id="phDel" hidden>✕ Foto entfernen</button>
+    </div>
     <div class="ctl" id="partCtl" hidden>
       <label for="sd" id="sdL">Tülle Ø innen</label><input type="range" id="sd" min="4" max="30" step="1"><output id="sdO"></output>
       <label for="hd" id="hdL">Henkel Ø</label><input type="range" id="hd" min="5" max="30" step="1"><output id="hdO"></output>
@@ -48,10 +53,6 @@
       <label for="phX">Foto ↔</label><input type="range" id="phX" min="-500" max="500" step="1"><output id="phXO"></output>
       <label for="phZ">Foto ↕</label><input type="range" id="phZ" min="-500" max="500" step="1"><output id="phZO"></output>
       <label for="phO">Deckkraft</label><input type="range" id="phO" min="10" max="100" step="5"><output id="phOO"></output>
-    </div>
-    <div class="row" id="photoRow" hidden>
-      <label class="chk"><input type="checkbox" id="phShow" checked> Foto zeigen</label>
-      <button id="phDel">✕ Foto entfernen</button>
     </div>
     <div class="ctl" id="planCtl" hidden>
       <label for="hP">Innenhöhe</label><input type="range" id="hP" min="10" max="400" step="1"><output id="hO"></output>

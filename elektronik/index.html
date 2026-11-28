@@ -11,6 +11,8 @@
 .sel input[type=number]{width:80px}
 .sel b{font-size:14px}
 .pair input{width:84px}
+#palM{display:none}
+@media(max-width:860px){#pal{display:none}#palM{display:flex}} /* Telefon: Auswahlliste statt fünf umbrochener Segmentreihen */
 </style>
 </head>
 <body>
@@ -30,6 +32,7 @@
     </span><span class="seg">
       <button data-t="mcu">Mikrocontroller</button><button data-t="tr">Transistor</button><button data-t="rel">Relais</button><button data-t="reg">Wandler</button>
     </span></div>
+    <div class="row" id="palM"><select id="palS" aria-label="Bauteil setzen"></select></div>
     <div class="row"><button id="tpl" class="ico"></button><button id="cmp" class="ico"></button><button id="undo" class="q ico" data-i="undo" disabled>Rückgängig</button><button id="fitB" class="q ico" data-i="fit" title="Ganze Schaltung zeigen">Einpassen</button></div>
     <canvas id="ed" role="img"></canvas>
     <div class="row sel" id="selp"></div>
@@ -37,8 +40,8 @@
   </section>
   <section class="panel kpi">
     <h2>Kennwerte</h2>
-    <div class="row"><label class="note pair">Laufzeit soll <input type="number" id="soll" min="0" step="1" placeholder="–"> h</label><label class="note pair">Betrieb <input type="number" id="hday" min="0" max="24" step="0.5" placeholder="dauernd"> h/Tag</label><label class="chk"><input type="checkbox" id="encl"> im Gehäuse</label></div>
     <div class="stats" id="stats"></div>
+    <div class="row"><label class="note pair">Laufzeit soll <input type="number" id="soll" min="0" step="1" placeholder="–"> h</label><label class="note pair">Betrieb <input type="number" id="hday" min="0" max="24" step="0.5" placeholder="dauernd"> h/Tag</label><label class="chk"><input type="checkbox" id="encl"> im Gehäuse</label></div>
   </section>
   <section class="panel wide">
     <h2>Datei</h2>
@@ -952,10 +955,14 @@ window.addEventListener('keydown', e => {
   else if (UI.sel && (e.key === 'Delete' || e.key === 'Backspace')) { e.preventDefault(); if (UI.sel.t === 'p') delPart(UI.sel.i); else { S.wires.splice(UI.sel.i, 1); UI.sel = null; recompute(); } }
   else if (UI.sel && UI.sel.t === 'p' && e.key.toLowerCase() === 'r' && !e.ctrlKey && !e.metaKey) rotate(UI.sel.i);
 });
-document.querySelectorAll('#tools button, #pal button').forEach(b => b.onclick = () => {
-  UI.tool = b.dataset.t; UI.pend = null;
-  document.querySelectorAll('#tools button, #pal button').forEach(x => x.classList.toggle('on', x === b)); drawEd(); renderSel();
-});
+function setTool(t) {
+  UI.tool = t; UI.pend = null;
+  document.querySelectorAll('#tools button, #pal button').forEach(x => x.classList.toggle('on', x.dataset.t === t));
+  $('palS').value = $('pal').querySelector(`[data-t="${t}"]`) ? t : ''; drawEd(); renderSel();
+}
+document.querySelectorAll('#tools button, #pal button').forEach(b => b.onclick = () => setTool(b.dataset.t));
+$('palS').innerHTML = '<option value="">+ Bauteil …</option>' + [...$('pal').children].map((g, i) => `<optgroup label="${['Quelle und Schalter', 'Widerstände und Kabel', 'Verbraucher', 'Steuerung'][i]}">${[...g.children].map(b => `<option value="${b.dataset.t}">${b.textContent.replace(/\u00ad/g, '')}</option>`).join('')}</optgroup>`).join('');
+$('palS').onchange = e => setTool(e.target.value || 'drag');
 $('soll').onchange = e => { const v = +e.target.value; S.soll = v > 0 && isFinite(v) ? v : 0; recompute(); };
 $('encl').onchange = e => { S.encl = e.target.checked; recompute(); };
 $('hday').onchange = e => { const v = +e.target.value; S.hday = v > 0 && v < 24 ? v : 0; e.target.value = S.hday || ''; recompute(); };

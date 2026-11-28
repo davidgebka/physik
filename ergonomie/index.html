@@ -7,12 +7,6 @@
 <link rel="stylesheet" href="../shared/style.css">
 <style>
 #ed{--ar:1;aspect-ratio:1/1}
-.fl{display:grid;grid-template-columns:repeat(auto-fill,minmax(216px,1fr));gap:0 12px}
-.fl label{display:flex;justify-content:space-between;align-items:center;gap:6px;white-space:nowrap;font-size:12px;color:var(--ink2);min-height:var(--h)}
-.fl label.chk{font-size:14px;color:var(--ink);justify-content:flex-start}
-.fl input[type=number]{width:72px}
-.fl select{max-width:132px}
-.fl label.off{display:none}
 #ed.st{--ar:calc(4/5);aspect-ratio:4/5}
 #figO{min-width:120px}
 /* Wer passt: Zeilen wählen das Diagramm; Balken = Anteil, der passt */
@@ -539,10 +533,10 @@ cv.addEventListener('pointerleave', () => { if (UI.hov && !UI.drag) { UI.hov = n
 
 // ---- Maße (Felder) ----
 const FIELDS = {
-  sit: [['sh', 'Sitzhöhe'], ['shA', 'verstellbar', 'chk'], ['shHi', 'bis', 'n', 'shA'], ['fr', 'Fußstütze'], ['sd', 'Sitztiefe'], ['sw', 'Sitzbreite'], ['arm', 'Armlehnen', 'chk'],
-    ['table', 'Tisch', 'chk'], ['th', 'Tischhöhe', 'n', 'table'], ['thA', 'verstellbar', 'chk', 'table'], ['thHi', 'bis', 'n', 'thA'], ['tu', 'Platte + Zarge', 'n', 'table']],
-  stand: [['workOn', 'Arbeitsfläche', 'chk'], ['wh', 'Arbeitshöhe', 'n', 'workOn'], ['whA', 'verstellbar', 'chk', 'workOn'], ['whHi', 'bis', 'n', 'whA'], ['work', 'Tätigkeit', 'sel', 'workOn'],
-    ['shelfOn', 'Oberes Fach', 'chk'], ['shelf', 'Fachhöhe', 'n', 'shelfOn'], ['over', 'über Arbeitsplatte', 'chk', 'shelfOn'], ['headOn', 'Kopffreiheit', 'chk'], ['head', 'Höhe', 'n', 'headOn']]
+  sit: [['sh', 'Sitzhöhe'], ['shA', 'verstellbar', 'sub'], ['shHi', 'bis', 'n', 'shA'], ['fr', 'Fußstütze'], ['sd', 'Sitztiefe'], ['sw', 'Sitzbreite'], ['arm', 'Armlehnen', 'chk'],
+    ['table', 'Tisch', 'chk'], ['th', 'Tischhöhe', 'n', 'table'], ['thA', 'verstellbar', 'sub', 'table'], ['thHi', 'bis', 'n', 'thA'], ['tu', 'Platte + Zarge', 'n', 'table']],
+  stand: [['workOn', 'Arbeitsfläche', 'chk'], ['wh', 'Arbeitshöhe', 'n', 'workOn'], ['whA', 'verstellbar', 'sub', 'workOn'], ['whHi', 'bis', 'n', 'whA'], ['work', 'Tätigkeit', 'sel', 'workOn'],
+    ['shelfOn', 'Oberes Fach', 'chk'], ['shelf', 'Fachhöhe', 'n', 'shelfOn'], ['over', 'über Arbeitsplatte', 'sub', 'shelfOn'], ['headOn', 'Kopffreiheit', 'chk'], ['head', 'Höhe', 'n', 'headOn']]
 };
 const FT = { fr: 'Höhe der Fußstütze bzw. des Fußrings über dem Boden; 0 = Füße auf dem Boden', tu: 'Abstand Tischoberkante bis Unterkante von Platte bzw. Zarge – darunter müssen die Oberschenkel passen',
   sw: 'Breite der Sitzfläche bzw. lichte Weite zwischen den Armlehnen', arm: 'Armlehnen begrenzen die Breite: dann 10 % Zugabe zur Hüftbreite', over: 'Oberschrank über der Arbeitsplatte: man greift über die Platte hinweg und erreicht etwa 150 mm weniger',
@@ -551,7 +545,7 @@ function renderDims() {
   const sc = S.scene, q = S[sc];
   $('dims').innerHTML = FIELDS[sc].map(([k, l, t, dep]) => {
     const off = dep && (!q[dep] || (dep === 'whA' && !q.workOn) || (dep === 'thA' && !q.table)) ? ' off' : '', ti = FT[k] ? ` title="${FT[k]}"` : '';
-    if (t === 'chk') return `<label class="chk${off}"${ti}><input type="checkbox" data-k="${k}"${q[k] ? ' checked' : ''}> ${l}</label>`;
+    if (t === 'chk' || t === 'sub') return `<label class="chk${t === 'sub' ? ' sub' : ''}${off}"${ti}><input type="checkbox" data-k="${k}"${q[k] ? ' checked' : ''}> ${l}</label>`;
     if (t === 'sel') return `<label class="${off.trim()}"${ti}>${l} <select data-k="${k}">${Object.keys(Core.WORK).map(w => `<option value="${w}"${q.work === w ? ' selected' : ''}>${{ fein: 'feine Arbeit', leicht: 'leichte Arbeit', schwer: 'schwere Arbeit' }[w]}</option>`).join('')}</select></label>`;
     return `<label class="${off.trim()}"${ti}>${l} [mm] <input type="number" data-k="${k}" step="5" min="0" value="${q[k]}"></label>`;
   }).join('');

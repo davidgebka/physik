@@ -153,7 +153,7 @@ function dpHashSet(key, obj) { history.replaceState(null, '', '#' + key + '=' + 
 const DP_LV = ['✓ passt', '⚠ knapp', '⚠ kritisch'];
 function dpVerdict(level, text, extra) {
   dpBar(level, text);
-  document.querySelectorAll('canvas[role=img]').forEach(c => c.setAttribute('aria-label', DP_LV[level] + ': ' + String(text).replace(/<[^>]*>/g, '')));
+  document.querySelectorAll('canvas[role=img]:not([data-ch])').forEach(c => c.setAttribute('aria-label', DP_LV[level] + ': ' + String(text).replace(/<[^>]*>/g, '')));
   return `<div class="verdict l${level}" role="status"><span class="lv">${DP_LV[level]}</span><span class="vt">${text}</span>${extra ? `<span class="vx">${extra}</span>` : ''}</div>`;
 }
 // Telefon: feste Leiste unten mit dem Urteil, solange die Kennwerte nicht im Blick sind; antippen springt hin
@@ -172,7 +172,7 @@ function dpBar(level, text) {
 // Einheit hinter der Zahl wird kleiner gesetzt; reiner Text als Wert (z. B. Getriebetyp) in 18 px.
 function dpStat(it) {
   let v = String(it.v);
-  const m = v.match(/^(.*\d)\s+([^\d\s<>]+(?:\/[^\d\s<>]+)?)$/); if (m) v = `${m[1]}<small>${m[2]}</small>`;
+  const m = v.match(/^(.*\d)\s+([^\d\s<>]+(?:\/[^\d\s<>]+)?)$/); if (m) v = m[2] === '°' ? m[1] + '°' : `${m[1]}<small>${m[2]}</small>`; // ° ohne Abstand, nicht verkleinert (§ 9)
   const txt = it.s || !/\d|∞|–/.test(String(it.v)); // s: langer Wert (z. B. Bereich) in 18 px
   return `<div class="stat${it.w ? ' warn' : ''}"><span${it.t ? '' : ` title="${String(it.l).replace(/<[^>]*>/g, '').replace(/"/g, '&quot;')}"`}>${dpTerm(it.l, it.t)}</span><b${txt ? ' class="txt"' : ''}>${v}</b>${it.n ? `<span>${it.n}</span>` : ''}</div>`;
 }

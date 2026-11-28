@@ -99,6 +99,9 @@ Faustregeln für Luftbiegen auf der Abkantbank und für Standardgewinde; keine B
 - Zuschnitt „–“ statt negativer Länge, wenn ein Schenkel geometrisch zu kurz ist.
 - Browser (390 px): Dicke 20 → übernommen, 80 → markiert, beim Verlassen 60; Konsole fehlerfrei.
 
+## v1.4 (28.11.2026, Design-Audit `docs/audit-design.md`; Tests grün, Browser Desktop und 390 px geprüft)
+- Überbiegen „≈ 1°“ ohne Abstand (Styleguide § 9); Abwicklung mit `aria-label`.
+
 ## Offen (Pareto)
 1. ~~Registry-Eintrag, eigene Farbe, gemeinsame Materialschlüssel~~ – erledigt 22.11.2026 (v1.1, Familie Werkstoff `--mat`).
 2. Werte einzeln gegen Quellen prüfen (Mindestradien, Rückfederung, Einschraubtiefe), Quelle je Wert.

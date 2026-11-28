@@ -409,18 +409,19 @@ function drawMap(ref) {
   ctx.restore();
   // Beschriftung: Kategorien über ihrem Umriss (fett), dann Materialien rechts, links, darüber oder darunter –
   // die erste Lage ohne Überschneidung (gewähltes Material zuerst)
-  const boxes = [], over = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+  const boxes = [], over = (a, b) => a[0] < b[2] + 4 && b[0] < a[2] + 4 && a[1] < b[3] && b[1] < a[3]; // 4 px Luft zwischen Namen
+  const lbl = (t, x, y) => { ctx.strokeStyle = css('--bg'); ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.strokeText(t, x, y); ctx.fillText(t, x, y); }; // weißer Rand: lesbar über Ellipsen
   ctx.font = '700 ' + DP_CFONT; ctx.fillStyle = css('--ink2'); ctx.textAlign = 'left';
   for (const [fam, [x, y]] of famLbl) {
     const tw = ctx.measureText(fam).width, bx = Math.min(Math.max(x - tw / 2, M.l + 2), w - M.r - tw), by = Math.max(M.t, y - 18), b = [bx, by, bx + tw, by + 16];
-    if (boxes.some(o => over(b, o))) continue; boxes.push(b); ctx.fillText(fam, bx, by + 12);
+    if (boxes.some(o => over(b, o))) continue; boxes.push(b); lbl(fam, bx, by + 12);
   }
   for (const p of hits.slice().sort((a, b) => (b.k === S.k) - (a.k === S.k))) {
     const m = byK(p.k), on = m.k === S.k; ctx.font = (on ? '700 ' : '') + DP_CFONT; ctx.fillStyle = css(on ? '--ink' : '--ink2');
     const tw = ctx.measureText(m.n).width, cand = [[p.cx + p.rx + 4, p.cy - 8], [p.cx - p.rx - 4 - tw, p.cy - 8], [p.cx - tw / 2, p.cy - p.ry - 18], [p.cx - tw / 2, p.cy + p.ry + 2]]
       .map(([x, y]) => [x, y, x + tw, y + 16]).filter(b => b[0] >= M.l + 2 && b[2] <= w - M.r && b[1] >= 0 && b[3] <= h - M.b);
     const b = cand.find(c => !boxes.some(o => over(c, o))) || (on ? cand[0] : null); if (!b) continue; // dicht: Name weglassen, Auswahl bleibt beschriftet
-    boxes.push(b); ctx.textAlign = 'left'; ctx.fillText(m.n, b[0], b[1] + 12);
+    boxes.push(b); ctx.textAlign = 'left'; lbl(m.n, b[0], b[1] + 12);
   }
   ctx.font = DP_CFONT;
   $('mapN').textContent = guide ? `Gestrichelt: gleich gut wie ${sel.n} für ${acc(S.prop)} ${BY.mass[2]}; alles darüber ist besser. Material antippen zum Auswählen.`

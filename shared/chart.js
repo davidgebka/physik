@@ -8,6 +8,7 @@ function niceStep(raw) {
   return (m < 1.5 ? 1 : m < 3 ? 2 : m < 3.5 ? 2.5 : m < 7.5 ? 5 : 10) * p;
 }
 function chart(cv, o) {
+  cv.setAttribute('role', 'img'); cv.dataset.ch = ''; cv.setAttribute('aria-label', `Diagramm: ${o.yl} über ${o.xl}`); // dpVerdict überschreibt Diagramme nicht
   const { ctx, w, h } = prep(cv);
   const m = { l: 48, r: 12, t: o.legend && o.legend.length ? 30 : 10, b: 32 };
   const X = v => m.l + (v - o.x0) / (o.x1 - o.x0 || 1) * (w - m.l - m.r);

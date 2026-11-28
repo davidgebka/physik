@@ -35,7 +35,7 @@ Bei Zielkonflikten entscheidet A.
 ## Konventionen (verbindlich)
 - **Struktur:** `index.html` (Startseite) · `shared/` (style.css, util.js, chart.js, materials.js) · `tools/` (load-core.js, check.js, test.js = modulübergreifende Prüfung) · `_vorlage/` · `<modul>/index.html` (Rechenkern; Oberfläche bei Bedarf in weiteren Skripten im Modulordner, z. B. `gefaess/app.js`) + `<modul>/test.js` · `docs/` (konzept, styleguide, historie, `<modul>.md`)
 - **Modul-Registry:** `DP_MODULES` in `shared/util.js` – einzige Stelle (`name` = einziger Modulname überall, `desc` = ein Satz auf der Startseite; keine Entwurfsfragen, keine Untertitel); Kopfzeile per `dpHeader(key)`
-- **Shared-Globale:** `dpEditing`/`dpUndoKey` (Tastatur: Strg+Z nicht beim Tippen), `$`, `nf0`, `nf1`, `css` (Token-Werte gecacht in `dpCss`), `prep`, `polyPath`, `dpDots`, `dpSnap` + `dpScale` + `dpSubDots` + `DP_U` + `dpPinching` (Canvas-Raster auf dem Seitenraster, 22.11.2026), `dpMq`, `dpDownload`, `dpHashGet/Set`, `niceStep`, `chart`; Entwurfshilfen `dpVerdict` (Urteil), `dpHistory` (Rückgängig, Strg+Z), `dpCompare` + `dpDelta` (Variantenvergleich), `dpGallery` + `dpSketch` (Vorlagen-Galerie mit Skizze, Name, Entwurf/Prinzip; alle vier Module); Darstellung (Design-Audit 21.11.2026): `dpStats` + `dpStat` (Urteil, Hauptkennwerte, „Alle Werte“), `dpTerm` (Fachbegriff mit Erklärung), `dpIco`/`dpBtn`/`dpIcons` (SVG-Symbole), `dpMenu` (Telefon „⋯“), `DP_LV`; Touch (22.11.2026, `docs/mobil-editor.md`): `DP_COARSE`, `DP_HIT` (Trefferradius), `dpTouchGuard` (Scrollen vs. Bearbeiten), `dpPinch` (zwei Finger), `dpLoupe` (Lupe), `dpCtxBar` (Kontextleiste); `legend` in `chart()`, `DP_CFONT`
+- **Shared-Globale:** `dpEditing`/`dpUndoKey` (Tastatur: Strg+Z nicht beim Tippen), `$`, `nf0`, `nf1`, `css` (Token-Werte gecacht in `dpCss`), `prep`, `polyPath`, `dpDots`, `dpSnap` + `dpScale` + `dpSubDots` + `DP_U` + `dpPinching` (Canvas-Raster auf dem Seitenraster, 22.11.2026), `dpMq`, `dpDownload`, `dpHashGet/Set`, `niceStep`, `chart`; Entwurfshilfen `dpVerdict` (Urteil), `dpHistory` (Rückgängig, Strg+Z), `dpCompare` + `dpDelta` (Variantenvergleich), `dpGallery` + `dpSketch` (Vorlagen-Galerie mit Skizze, Name, Entwurf/Prinzip; alle vier Module); Darstellung (Design-Audit 21.11.2026): `dpStats` + `dpStat` (Urteil, Hauptkennwerte, „Alle Werte“), `dpTerm` (Fachbegriff mit Erklärung), `dpIco`/`dpBtn`/`dpIcons` (SVG-Symbole), `dpMenu` (Telefon „⋯“), `DP_LV`, `dpText` (Canvas-Beschriftung mit Rand, 28.11.2026); Touch (22.11.2026, `docs/mobil-editor.md`): `DP_COARSE`, `DP_HIT` (Trefferradius), `dpTouchGuard` (Scrollen vs. Bearbeiten), `dpPinch` (zwei Finger), `dpLoupe` (Lupe), `dpCtxBar` (Kontextleiste); `legend` in `chart()`, `DP_CFONT`
 - **Links** immer explizit auf `…/index.html` (damit file:// funktioniert)
 - **Technik:** Vanilla JS, Canvas 2D (WebGL/WebGPU nur, wo nötig), keine CDNs
 - **Einheiten:** mm, ml, g, N, lm/cd/lx, Winkel in Grad in der UI; deutsche Zahlenformatierung; Alltagsbezug mitgeben, wo er hilft (N ≈ kg)
@@ -53,17 +53,17 @@ Bei Zielkonflikten entscheidet A.
 - **Look:** Grundrichtung F „Punktraster“ (20.11.2026), verbindlich nach `docs/styleguide.md`. Farbe nur je **Physik-Familie** (`--water` Fluid, `--light` Licht, `--mech` Bewegung, `--load` Kraft & Festigkeit, `--elec` Elektrik, `--mat` Werkstoff; jeweils `-a` für Flächen; sechs Familien = Obergrenze) und `--warn`. **Jedes Modul hat seine eigene Farbe** (22.11.2026): das erste Modul einer Familie trägt die Familienfarbe, weitere Module derselben Familie eine Variante im gleichen Farbton mit anderer Helligkeit (`--ergo` Ergonomie in Bewegung, `--fab` Fertigung in Werkstoff); neue Varianten nur über den Style-Chat. Alle Farben in style.css, Module definieren keine eigenen; Modulfarbe in `DP_MODULES[].color`. Canvas-Raster über `dpDots()`.
 - **Modulgröße:** wächst ein `index.html` über ~1500 Zeilen, vor der nächsten Erweiterung Aufteilen oder eigenes Modul prüfen.
 
-## Module (Stand 22.11.2026; Details in `docs/<modul>.md`; Spalte Modul = `name` in `DP_MODULES`)
+## Module (Stand 28.11.2026; Details in `docs/<modul>.md`; Spalte Modul = `name` in `DP_MODULES`)
 | Modul | Key | Stand | Entwurfsfrage |
 |---|---|---|---|
-| Gefäß | `gefaess` | v1.19 | Wie viel passt rein, wo sind Eichstriche, wann gießt es aus, kippt es um, schwappt es beim Tragen über? |
+| Gefäß | `gefaess` | v1.20 | Wie viel passt rein, wo sind Eichstriche, wann gießt es aus, kippt es um, schwappt es beim Tragen über? |
 | Licht | `licht` | v2.12 | Wie verteilt der Schirm das Licht, wird der Tisch hell genug, blendet es? |
-| Statik | `last` | v1.13 | Hält das Brett/der Balken, wie stark hängt es durch, schwingt es? |
-| Mechanik | `mechanismus` | v1.9 | Wie bewegt sich das Getriebe, wo klemmt es, welche Kraft braucht es? |
-| Elektronik | `elektronik` | v3.4 | Hält der Akku lange genug, reicht der Strom, wird etwas zu heiß? |
-| Material | `material` | v0.6 | Welches Material macht das Brett, den Balken, den Stab leichter, günstiger, klimafreundlicher, und wie fühlt es sich an? |
-| Ergonomie | `ergonomie` | v1.3 | Für wie viele Menschen passt Sitz, Tisch, Arbeitsfläche, Fach oder Durchgang – fest oder verstellbar? |
-| Fertigung | `fertigung` | v1.3 | Lässt sich das so herstellen und verbinden, wie ich es gezeichnet habe? |
+| Statik | `last` | v1.14 | Hält das Brett/der Balken, wie stark hängt es durch, schwingt es? |
+| Mechanik | `mechanismus` | v1.10 | Wie bewegt sich das Getriebe, wo klemmt es, welche Kraft braucht es? |
+| Elektronik | `elektronik` | v3.5 | Hält der Akku lange genug, reicht der Strom, wird etwas zu heiß? |
+| Material | `material` | v0.7 | Welches Material macht das Brett, den Balken, den Stab leichter, günstiger, klimafreundlicher, und wie fühlt es sich an? |
+| Ergonomie | `ergonomie` | v1.4 | Für wie viele Menschen passt Sitz, Tisch, Arbeitsfläche, Fach oder Durchgang – fest oder verstellbar? |
+| Fertigung | `fertigung` | v1.4 | Lässt sich das so herstellen und verbinden, wie ich es gezeichnet habe? |
 
 ## Roadmap (21.11.2026, nach Persona A)
 **Moratorium auf Tiefe:** In Gefäß und Licht keine neuen Physik-Verfeinerungen, bis die Punkte „Jetzt“ erledigt sind. Fehlerbehebungen und Bedienung gehen immer.
@@ -73,7 +73,7 @@ Bei Zielkonflikten entscheidet A.
 2. ~~**Variantenvergleich**~~ – erledigt 21.11.2026 in allen vier Modulen (`dpCompare`/`dpDelta`): Last und Mechanismen rechnen den gemerkten Stand neu, Licht und Gefäß frieren Kennwerte und Kurven ein (Gefäß: globale Geometrie, Licht: Monte-Carlo-Lauf). Geist in den Diagrammen; offen: Geist im Editor.
 3. **Rückgängig** und **Vorlagen-Menü** – `dpHistory` in Last und Mechanismen (neu dort: Rückgängig). Gefäß und Licht behalten ihre eigene, geprüfte Umsetzung (Schnappschuss vor der Änderung, Ziehen als ein Schritt); Umstellen nur, wenn dort ohnehin umgebaut wird. **Vorlagen-Galerie** (21.11.2026) statt Textliste in allen Modulen: je 20 Vorlagen in „Prinzipien“ und „Designklassiker“, Skizze aus den Vorlagendaten (Modul liefert `d()` → `dpSketch`); Last seit v1.8 ebenso (zwei Gruppen, Biegelinie in der Skizze); `dpOptions` entfernt.
 4. ~~**Glossar/Tooltips**~~ – erledigt 21.11.2026: `dpTerm` bzw. `t` im Kennwert, Erklärungen an den Hauptbegriffen aller Module; weitere Begriffe nach Bedarf im Modul ergänzen.
-5. ~~**Startseite nach Fragen**~~ – zurückgenommen 21.11.2026 (Fragen wirkten bemüht, „Kippt es?“ traf Gefäß nicht); Startseite zeigt Name, Untertitel, Beschreibung und Skizze.
+5. ~~**Startseite nach Fragen**~~ – zurückgenommen 21.11.2026 (Fragen wirkten bemüht, „Kippt es?“ traf Gefäß nicht); Startseite zeigt seit 22.11.2026 nur Skizze und Name (Styleguide § 6).
 
 **Danach – Breite statt Tiefe** (Reihenfolge = Priorität)
 0. ~~**Neues Modul Elektronik**~~ – v1 bis v3 integriert 21.11.2026 (Mikrocontroller, Transistor, Wandler, Betriebsprofil, Erwärmung).
