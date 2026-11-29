@@ -862,7 +862,7 @@ $('photoF').onchange = async e => {
   photoUi(); fitView(); drawEditor();
 };
 function photoUi() {
-  $('photoCtl').hidden = $('photoRow').hidden = !PH; if (!PH) return;
+  $('photoCtl').hidden = $('phShowL').hidden = $('phDel').hidden = !PH; if (!PH) return;
   $('phShow').checked = PH.show;
   [['phW', PH.w, ' mm'], ['phX', PH.x, ' mm'], ['phZ', PH.z, ' mm'], ['phO', Math.round(PH.op * 100), ' %']].forEach(([id, v, u]) => { $(id).value = v; $(id + 'O').textContent = nf0.format(v) + u; });
 }

@@ -43,6 +43,9 @@ Verbindliche Konventionen stehen in `docs/konzept.md`.
 ## v0.6 (22.11.2026, zentraler Chat, Werte-Audit)
 - Sieben bisher ungeprüfte Werkstoffe belegt und teils korrigiert (`chk`): HDF E 3000–5000 (vorher ab 3500; Pfleiderer, Kastamonu), PTFE λ 0,20–0,26 (Röchling, Curbell), Aluminium-Druckguss λ 100–150 (AlSi9Cu3 100–120), Glasfaserbeton Dichte 1900–2100, E 10–20 GPa, f 10–30 (vorher 2000–2300, 15–30 GPa, 10–25), Steinzeug λ 0,8–1,3 (vorher 1–1,6), OSB (EN 300 OSB/3: f 18–22, E 3500) und Cortenstahl (S355J2W) bestätigt. Weiter ungeprüft: S235, DC01, Alu 5754/6061, PU-Schäume, Steingut, Papier, Karton, Wellpappe, Leder, Wollfilz, Tischlerplatte; Preise und CO₂.
 
+## v0.7 (28.11.2026, Design-Audit `docs/audit-design.md`; Tests grün, Browser Desktop und 390 px geprüft)
+- Karte: Namen mit Rand (`dpText`) und 4 px Mindestabstand – lesbar über Ellipsen, keine aneinanderstoßenden Namen.
+
 ## Urteilsschwellen (Herkunft)
 - passt, wenn kein Material das Ziel um mehr als Faktor 1,5 besser erreicht; sonst knapp mit dem besten Material und Ersparnis in % (Heuristik).
 - Berührgefühl: ≥ 28 °C „warm“, 24–28 °C „neutral bis kühl“, < 24 °C „kalt“ (Heuristik); Haut 33 °C, b_Haut = 1000 W·s½/(m²·K) (Literatur etwa 1000–1500).

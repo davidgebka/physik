@@ -6,7 +6,7 @@
   --u:24px;--h:24px;--pad:24px;--gx:0px; /* --pad Seitenrand, --gx waagerechte Lage des Seitenrasters (Telefon: Punkte auf dem 12-px-Rand) */
   --bg:#ffffff;--ink:#111111;--ink2:#4d4d4d;--mut:#767676;--dot:#c8c8c8;--dot-bg:#dcdcdc;--dot-sub:#e8e8e8;--fill:#f0f0f0;
   --ctl:#111111;--ctl-ink:#ffffff;
-  --warn:#d32f2f;--warn-a:rgba(211,47,47,.12);
+  --warn:#c62828;--warn-a:rgba(198,40,40,.12);
   --water:#1f6fe0;--water-a:rgba(31,111,224,.28);
   --light:#d48a00;--light-a:rgba(212,138,0,.28);
   --mech:#0a7e3a;--mech-a:rgba(10,126,58,.25);
@@ -25,6 +25,8 @@ html,body{margin:0}
 body{font:14px/24px var(--font);color:var(--ink);background-color:var(--bg);
   background-image:radial-gradient(circle,var(--dot-bg) 1px,transparent 1.5px);background-size:var(--u) var(--u);background-position:calc(var(--gx) - var(--u)/2) calc(var(--u)/-2)}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+sub,sup{font-size:12px;line-height:0} /* Browser setzt 11,7 px (auch small); line-height:0, sonst wird die 24-px-Zeile höher */
+small{font-size:12px} /* Mindestgröße § 5; gezielte Regeln (Kennzahl-Einheit 60 %, Kopfzeile) gehen vor */
 svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
 
 /* Kopfzeile: Wortmarke links, Modulnavigation rechts (das Modul steht nur einmal: aktives Segment) */
@@ -40,11 +42,11 @@ nav>*+*{border-left:0}
 nav a.on{background:var(--ctl);color:var(--ctl-ink);border-color:var(--ctl)}
 nav span{color:var(--ink2)}
 
-/* Raster-Layout: Höhen und senkrechte Abstände in Vielfachen von --u (Telefon: Werkzeugzeilen 12 px).
+/* Raster-Layout: Höhen und senkrechte Abstände in Vielfachen von --u.
    Linien als box-shadow statt border – sie liegen auf der Rasterkante und nehmen keinen Platz ein. */
 /* Seitenbreite und Spalten in ganzen Einheiten, links auf eine Punktspalte gerundet: alle Kanten liegen auf dem Raster */
 main,.cards{width:calc(round(down,min(100%,1440px) - 2*var(--pad),var(--u)) + 2*var(--pad));margin-left:max(0px,round(down,calc((100% - 1440px)/2),var(--u)));padding-left:var(--pad);padding-right:var(--pad)}
-main{display:grid;grid-template-columns:repeat(2,round(down,calc((100% - var(--u))/2),var(--u)));gap:24px;padding-top:24px;padding-bottom:24px}
+main{display:grid;grid-template-columns:repeat(2,round(down,calc((100% - var(--u))/2),var(--u)));gap:24px;padding-top:0;padding-bottom:24px} /* oben 0: Panel-Oberlinie fällt auf die Kopfzeilenlinie (keine Doppellinie) */
 .panel{box-shadow:inset 0 1px var(--ink);display:flex;flex-direction:column;gap:var(--u);min-width:0;container-type:inline-size}
 .panel h2{font-size:13px;line-height:24px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);margin:0;font-weight:700}
 .panel h2 small{font-size:12px;line-height:1;font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink2);margin-left:12px} /* line-height:1, sonst wird die Zeile 25 px hoch (gemischte Schriftgrößen) */
@@ -70,6 +72,14 @@ input[type=number],input[type=text]{font:inherit;font-size:14px;height:var(--h);
 input[type=range]{width:100%;margin:0;height:var(--h);accent-color:var(--ctl)}
 input[type=checkbox]{accent-color:var(--ctl);margin:0}
 label.chk{font-size:14px;display:flex;gap:6px;align-items:center;color:var(--ink);min-height:var(--h)}
+/* Formularfelder (.fl): Beschriftung 12 px in eigener Spalte, Feld direkt daneben; alle Felder untereinander bündig, auch auf dem Telefon.
+   label.chk = Schalter über die ganze Breite, label.chk.sub = Unteroption eines Felds (steht in der Feldspalte), label.off = ausgeblendet */
+.fl{display:grid;grid-template-columns:max-content max-content;gap:0 12px;justify-content:start;align-items:center}
+.fl>label{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;min-height:var(--h);font-size:12px;color:var(--ink2);white-space:nowrap}
+.fl>label.chk{display:flex;gap:6px;font-size:14px;color:var(--ink)}
+.fl>label.sub{grid-column:2/-1}
+.fl>label.off{display:none}
+.fl input[type=number]{width:96px}
 .ctl{display:grid;grid-template-columns:auto 1fr auto;gap:0 12px;align-items:center;grid-auto-rows:minmax(var(--h),auto)}
 .ctl label{font-size:12px;color:var(--ink2);white-space:nowrap}
 .ctl output{font-variant-numeric:tabular-nums;font-size:14px;min-width:72px;text-align:right}
@@ -88,6 +98,11 @@ details>summary{font-size:14px;cursor:pointer;line-height:24px}
 /* Kennwerte: Label (eine Zeile) – Wert – Notiz; Zeilen per subgrid, damit Werte einer Reihe auf einer Linie stehen */
 .stats{box-shadow:inset 0 -1px var(--ink)}
 .sts{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));overflow:hidden} /* auto-fit: Kennwerte füllen die Breite */
+/* Letzte Reihe ohne verwaiste Zelle: der letzte Kennwert füllt sie (Spaltenzahl = Panelbreite / 168 px, nur wenn es mehr Kennwerte als Spalten gibt) */
+@container (min-width:336px) and (max-width:503.9px){.stat:last-child:nth-child(2n+3){grid-column:span 2}}
+@container (min-width:504px) and (max-width:671.9px){.stat:last-child:nth-child(3n+4){grid-column:span 3}.stat:last-child:nth-child(3n+5){grid-column:span 2}}
+@container (min-width:672px) and (max-width:839.9px){.stat:last-child:nth-child(4n+5){grid-column:span 4}.stat:last-child:nth-child(4n+6){grid-column:span 3}.stat:last-child:nth-child(4n+7){grid-column:span 2}}
+@container (min-width:840px) and (max-width:1007.9px){.stat:last-child:nth-child(5n+6){grid-column:span 5}.stat:last-child:nth-child(5n+7){grid-column:span 4}.stat:last-child:nth-child(5n+8){grid-column:span 3}.stat:last-child:nth-child(5n+9){grid-column:span 2}}
 .stat{box-shadow:inset 0 1px var(--ink),1px 0 var(--ink);padding:0 6px;min-width:0;display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start}
 .stat>span:first-child{font-size:12px;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stat b{display:block;font-size:28px;line-height:48px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -134,18 +149,19 @@ table.kv tr.warn td:nth-child(2){color:var(--warn)}
 }
 /* Ab sechs Modulen auf dem Telefon: zwei Zeilen à vier Segmente; Linien als Schatten wie bei .seg (keine Doppellinien, Zeilen bleiben --h hoch) */
 @media(max-width:860px){nav:has(>:nth-child(6)){display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}nav:has(>:nth-child(6))>*{border:0;box-shadow:inset 1px 1px var(--ink),1px 1px var(--ink);white-space:nowrap}}
-/* Telefon: Kopfzeile knapp (Wortmarke 12 px Abstand), Navigationszellen 36 px (zwei Zeilen = 72 px = 3 Einheiten; Tippfläche > WCAG 24 px);
+/* Telefon: Kopfzeile 144 px (Wortmarke 24 px Abstand), Navigationszellen 36 px (zwei Zeilen = 72 px = 3 Einheiten; Tippfläche > WCAG 24 px);
    Modulquadrat wie auf Desktop und Startseite */
 @media(max-width:860px){
-  header{gap:12px}
+  header{gap:24px} /* 12 + 24 + 24 + 72 + 12 = 144 px = 6 Einheiten: alles darunter liegt auf den Punkten */
   nav:has(>:nth-child(6)){grid-auto-rows:36px}nav:has(>:nth-child(6))>*{height:36px;justify-content:flex-start} /* linksbündig: Modulquadrate stehen in einer Spalte */
 }
 @media(max-width:480px){nav:has(>:nth-child(5)) :is(a,span){font-size:12px}}
 @media(max-width:340px){nav:has(>:nth-child(6)) .mq{display:none}} /* unter 340 px reicht die Zellbreite nicht für Quadrat + Name */
 
 /* Startseite: nur Skizze + Name, vier Spalten (Telefon zwei), Spaltenbreite in ganzen Einheiten; Karte mit voller Umrandung, 12 px Innenabstand */
-.cards{display:grid;grid-template-columns:repeat(4,round(down,calc((100% - 72px)/4),var(--u)));gap:24px;padding-top:48px;padding-bottom:48px}
-@media(max-width:860px){.cards{grid-template-columns:repeat(2,round(down,calc((100% - 24px)/2),var(--u)));padding-top:24px;padding-bottom:24px}}
+.cards{--cw:round(down,calc((100% - 72px)/4),var(--u));display:grid;grid-template-columns:repeat(4,var(--cw));gap:24px;padding-top:48px;padding-bottom:48px;
+  column-gap:calc(24px + round(down,calc((100% - 72px - 4*var(--cw))/3),var(--u)))} /* Rest der Abrundung in die Abstände, soweit er ganze Einheiten ergibt: rechte Kante bündig mit der Kopfzeile */
+@media(max-width:860px){.cards{--cw:round(down,calc((100% - 24px)/2),var(--u));grid-template-columns:repeat(2,var(--cw));column-gap:calc(24px + round(down,calc(100% - 24px - 2*var(--cw)),var(--u)));padding-top:24px;padding-bottom:24px}}
 .card{box-shadow:inset 0 0 0 1px var(--ink);padding:12px;color:var(--ink);text-decoration:none;display:flex;flex-direction:column}
 .card:hover,.card:focus-visible{background:var(--fill)} /* ganze Karte reagiert */
 .card canvas{height:216px;background:transparent}

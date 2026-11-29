@@ -10,13 +10,8 @@
 #ed.v{--ar:1;aspect-ratio:1/1}
 #sc{--ar:3;aspect-ratio:3/1}
 @media(max-width:600px){#ed{--ar:calc(4/3);aspect-ratio:4/3}#sc{--ar:calc(3/2);aspect-ratio:3/2}} /* nach #sc, sonst überschreibt die Grundregel das Telefon */
-.fl{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0 12px} /* längstes Label + Feld (Schubmodul G, 226 px) einzeilig */
-.fl label{display:flex;justify-content:space-between;align-items:center;gap:6px;white-space:nowrap;font-size:12px;color:var(--ink2);min-height:var(--h)}
-.fl label.chk{font-size:14px;color:var(--ink)}
-.fl label.chk{justify-content:flex-start}
-.fl input[type=number],.sel input[type=number]{width:84px}
+.sel input[type=number]{width:84px}
 .sel b{font-size:14px}
-sub,sup{line-height:0} /* sonst wächst die Textzeile über 24 px (Raster) */
 #tools button{white-space:nowrap;padding:0 9px}
 select{max-width:100%}
 </style>
@@ -44,7 +39,7 @@ select{max-width:100%}
       <span class="seg"><button id="oH" class="on">liegend</button><button id="oV">stehend</button></span>
     </div>
     <div class="fl" id="secIn"></div>
-    <canvas id="sc"></canvas>
+    <canvas id="sc" role="img" data-ch aria-label="Querschnitt mit Spannungsverlauf"></canvas>
     <div class="row"><select id="mat" aria-label="Material"></select></div>
     <div class="fl" id="matIn"></div>
     <p class="note" id="matN"></p>

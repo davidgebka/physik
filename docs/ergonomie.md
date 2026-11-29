@@ -59,6 +59,9 @@ Vom Modul-Chat gepflegt (Branch `modul/ergonomie`). Verbindliche Konventionen st
 - Referenzen, Reiter „Modulor“: 27 · 43 · 70 · 86 · 113 · 140 · 183 · 226 gegen heutige Nutzer geprüft, „Laden“ übernimmt sie in die Seitenansicht. Ergebnis gemischt mit Schuhen: Sitz 43 und Tisch 70 passen gut (66 % / 90 %), Ablage 86 ist zu niedrig (16 %), Griff 226 erreichen 1 %.
 - Export/Link: `mod`, `sex: "mod"`.
 
+## v1.4 (28.11.2026, Design-Audit `docs/audit-design.md`; Tests grün, Browser Desktop und 390 px geprüft)
+- Maße im Formularmuster `.fl`: eine Spalte, Felder bündig; „verstellbar“ und „über Arbeitsplatte“ stehen als Unteroption unter ihrem Feld (`sub`). Canvas-Beschriftung mit Rand (`dpText`).
+
 ## Werte-Audit (22.11.2026, zentraler Chat)
 - Körperhöhe P5/P50/P95 bestätigt (DIN 33402-2: ♀ 1535/1625/1720, ♂ 1650/1750/1855). Arbeitshöhen nach Grandjean bestätigt (Sekundärquellen; leichte und schwere Arbeit streuen zwischen Quellen). Sitzhöhen-/Sitztiefenregel nach Parcells u. a. 1999 bzw. Gouvali & Boudolos bestätigt. **Korrigiert:** Der Griffdurchmesser 19,7 % der Handlänge stammt von Kong & Lowe 2005 und ist das Komfort-Optimum, nicht die größte Greifkraft (vorher Edgren u. a. 2004 zugeschrieben); Texte angepasst. Übrige Körpermaße weiter nicht gegen DIN 33402-2:2020 geprüft (Norm kostenpflichtig).
 
